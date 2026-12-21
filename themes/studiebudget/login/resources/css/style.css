@@ -1,0 +1,191 @@
+:root {
+    color-scheme: light !important;
+}
+
+html,
+body#keycloak-bg {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #f7f7f7 !important;
+    color: #171717 !important;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Page layout */
+body#keycloak-bg > .pf-v5-c-login {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh;
+    width: 100%;
+    padding: 24px !important;
+    box-sizing: border-box;
+    background: transparent !important;
+}
+
+body#keycloak-bg .pf-v5-c-login__container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: auto !important;
+    padding: 0 !important;
+    gap: 24px !important;
+}
+
+/* Logo */
+body#keycloak-bg #kc-header {
+    position: static !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body#keycloak-bg #kc-header-wrapper {
+    color: #171717 !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1.2px;
+    text-align: center !important;
+    padding: 0 !important;
+}
+
+/* Login card */
+body#keycloak-bg main.pf-v5-c-login__main {
+    position: static !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 !important;
+    padding: 28px !important;
+    box-sizing: border-box;
+    background: #ffffff !important;
+    color: #171717 !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer {
+    padding: 0 !important;
+    background: transparent !important;
+    color: #171717 !important;
+}
+
+/* Heading */
+#kc-page-title {
+    color: #171717 !important;
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.6px;
+    margin-bottom: 24px !important;
+}
+
+/* Form */
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text,
+label {
+    color: #404040 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.pf-v5-c-form-control {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d4 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+    display: none !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    background: #ffffff !important;
+    color: #171717 !important;
+    border: none !important;
+    min-height: 44px;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    box-sizing: border-box;
+}
+
+.pf-v5-c-form-control:focus-within {
+    outline: 2px solid #737373;
+    outline-offset: 1px;
+}
+
+/* Password visibility button */
+.pf-v5-c-input-group .pf-v5-c-button {
+    background: #ffffff !important;
+    color: #737373 !important;
+    border: 1px solid #d4d4d4 !important;
+    border-radius: 0 6px 6px 0 !important;
+    box-shadow: none !important;
+}
+
+/* Primary button */
+#kc-login,
+.pf-v5-c-button.pf-m-primary {
+    width: 100%;
+    min-height: 44px;
+    background: #171717 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+#kc-login:hover {
+    background: #404040 !important;
+}
+
+/* Links */
+a {
+    color: #525252 !important;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* Consistent logo spacing */
+body#keycloak-bg #kc-header {
+    margin-bottom: 0 !important;
+}
+
+body#keycloak-bg .pf-v5-c-login__container {
+    gap: 20px !important;
+}
+
+/* Logout confirmation */
+#kc-logout-confirm {
+    margin-top: 20px;
+}
+
+#kc-logout-confirm input[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 6px;
+}
+
+#kc-logout-confirm + a,
+#kc-logout-confirm + div {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+}
+

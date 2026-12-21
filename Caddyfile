@@ -1,0 +1,21 @@
+
+{
+    auto_https off
+}
+
+:80 {
+    encode gzip zstd
+
+    @keycloak path /auth /auth/*
+
+    handle @keycloak {
+        reverse_proxy keycloak:8080
+    }
+
+    handle {
+        reverse_proxy app:8000
+    }
+
+    log
+}
+
