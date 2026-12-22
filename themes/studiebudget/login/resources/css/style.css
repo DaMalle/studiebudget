@@ -1,5 +1,14 @@
 :root {
     color-scheme: light !important;
+    --sb-bg: #f3f6f3;
+    --sb-surface: #ffffff;
+    --sb-input: #f7f9f7;
+    --sb-border: #dce4dd;
+    --sb-text: #233c32;
+    --sb-muted: #53685b;
+    --sb-primary: #37684e;
+    --sb-primary-hover: #2b543e;
+    --sb-danger: #b44d45;
 }
 
 html,
@@ -7,9 +16,11 @@ body#keycloak-bg {
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    background: #f7f7f7 !important;
-    color: #171717 !important;
-    font-family: system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+    background: var(--sb-bg) !important;
+    background-image: none !important;
+    color: var(--sb-text) !important;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Page layout */
@@ -18,6 +29,7 @@ body#keycloak-bg > .pf-v5-c-login {
     align-items: center !important;
     justify-content: center !important;
     min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
     padding: 24px !important;
     box-sizing: border-box;
@@ -29,41 +41,29 @@ body#keycloak-bg .pf-v5-c-login__container {
     flex-direction: column !important;
     align-items: center !important;
     width: 100% !important;
-    max-width: 380px !important;
+    max-width: 440px !important;
     margin: auto !important;
     padding: 0 !important;
-    gap: 24px !important;
+    gap: 0 !important;
 }
 
-/* Logo */
-body#keycloak-bg #kc-header {
-    position: static !important;
-    width: 100% !important;
-    text-align: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-}
-
+/* Hide realm branding, retain the form's own heading. */
+body#keycloak-bg #kc-header,
 body#keycloak-bg #kc-header-wrapper {
-    color: #171717 !important;
-    font-size: 26px !important;
-    font-weight: 700 !important;
-    letter-spacing: -1.2px;
-    text-align: center !important;
-    padding: 0 !important;
+    display: none !important;
 }
 
 /* Login card */
 body#keycloak-bg main.pf-v5-c-login__main {
     position: static !important;
     width: 100% !important;
-    max-width: 380px !important;
+    max-width: 440px !important;
     margin: 0 !important;
     padding: 28px !important;
     box-sizing: border-box;
     background: #ffffff !important;
-    color: #171717 !important;
-    border: 1px solid #e5e5e5 !important;
+    color: var(--sb-text) !important;
+    border: 1px solid var(--sb-border) !important;
     border-radius: 12px !important;
     box-shadow: none !important;
 }
@@ -73,12 +73,12 @@ body#keycloak-bg main.pf-v5-c-login__main {
 .pf-v5-c-login__main-footer {
     padding: 0 !important;
     background: transparent !important;
-    color: #171717 !important;
+    color: var(--sb-text) !important;
 }
 
 /* Heading */
 #kc-page-title {
-    color: #171717 !important;
+    color: var(--sb-text) !important;
     font-size: 24px !important;
     font-weight: 600 !important;
     letter-spacing: -0.6px;
@@ -89,15 +89,15 @@ body#keycloak-bg main.pf-v5-c-login__main {
 .pf-v5-c-form__label,
 .pf-v5-c-form__label-text,
 label {
-    color: #404040 !important;
+    color: var(--sb-muted) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
 }
 
 .pf-v5-c-form-control {
-    background: #ffffff !important;
-    border: 1px solid #d4d4d4 !important;
-    border-radius: 6px !important;
+    background: var(--sb-input) !important;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 8px !important;
     box-shadow: none !important;
 }
 
@@ -109,9 +109,10 @@ label {
 input[type="text"],
 input[type="email"],
 input[type="password"] {
-    background: #ffffff !important;
-    color: #171717 !important;
-    border: none !important;
+    background: var(--sb-input) !important;
+    color: var(--sb-text) !important;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 8px;
     min-height: 44px;
     padding: 10px 12px !important;
     font-size: 14px !important;
@@ -119,16 +120,16 @@ input[type="password"] {
 }
 
 .pf-v5-c-form-control:focus-within {
-    outline: 2px solid #737373;
+    outline: 2px solid var(--sb-primary);
     outline-offset: 1px;
 }
 
 /* Password visibility button */
 .pf-v5-c-input-group .pf-v5-c-button {
-    background: #ffffff !important;
-    color: #737373 !important;
-    border: 1px solid #d4d4d4 !important;
-    border-radius: 0 6px 6px 0 !important;
+    background: var(--sb-input) !important;
+    color: var(--sb-muted) !important;
+    border: 1px solid var(--sb-border) !important;
+    border-radius: 0 8px 8px 0 !important;
     box-shadow: none !important;
 }
 
@@ -137,23 +138,24 @@ input[type="password"] {
 .pf-v5-c-button.pf-m-primary {
     width: 100%;
     min-height: 44px;
-    background: #171717 !important;
+    background: var(--sb-primary) !important;
     color: #ffffff !important;
     border: none !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
     font-size: 14px !important;
     font-weight: 500 !important;
     box-shadow: none !important;
     cursor: pointer;
 }
 
-#kc-login:hover {
-    background: #404040 !important;
+#kc-login:hover,
+.pf-v5-c-button.pf-m-primary:hover {
+    background: var(--sb-primary-hover) !important;
 }
 
 /* Links */
 a {
-    color: #525252 !important;
+    color: var(--sb-primary) !important;
     text-decoration: none;
 }
 
@@ -161,15 +163,6 @@ a:hover {
     text-decoration: underline;
 }
 
-
-/* Consistent logo spacing */
-body#keycloak-bg #kc-header {
-    margin-bottom: 0 !important;
-}
-
-body#keycloak-bg .pf-v5-c-login__container {
-    gap: 20px !important;
-}
 
 /* Logout confirmation */
 #kc-logout-confirm {
@@ -179,7 +172,7 @@ body#keycloak-bg .pf-v5-c-login__container {
 #kc-logout-confirm input[type="submit"] {
     width: 100%;
     min-height: 44px;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 #kc-logout-confirm + a,
@@ -189,3 +182,171 @@ body#keycloak-bg .pf-v5-c-login__container {
     text-align: center;
 }
 
+
+/* Validation and keyboard accessibility */
+.pf-v5-c-form-control.pf-m-error,
+.pf-v5-c-form-control:has([aria-invalid="true"]),
+input.pf-v5-c-form-control[aria-invalid="true"] {
+    border-color: var(--sb-danger) !important;
+}
+
+.pf-v5-c-helper-text__item.pf-m-error,
+.kc-feedback-text {
+    color: var(--sb-danger);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--sb-primary);
+    outline-offset: 3px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--sb-primary);
+}
+
+.pf-v5-c-login__main-footer-band {
+    background: var(--sb-surface);
+    border-top: 1px solid var(--sb-border);
+    color: var(--sb-muted);
+    margin-top: 20px;
+    padding: 16px 0 0;
+}
+
+@media (max-width: 480px) {
+    body#keycloak-bg > .pf-v5-c-login {
+        padding: 16px !important;
+    }
+
+    body#keycloak-bg main.pf-v5-c-login__main {
+        padding: 20px !important;
+    }
+}
+
+.pf-v5-c-form-control input:not(.pf-v5-c-form-control) {
+    border: none !important;
+    width: 100%;
+}
+
+/* Remove default Keycloak accent bar */
+
+:root {
+    --keycloak-card-top-color: transparent !important;
+}
+
+.pf-v5-c-login__main-header {
+    border-top: 0 !important;
+}
+
+
+/* Unified password input group */
+
+.pf-v5-c-input-group:has(#password) {
+    display: flex !important;
+    align-items: stretch;
+    gap: 0 !important;
+
+    background: var(--sb-input);
+    border: 1px solid var(--sb-border);
+    border-radius: 8px;
+}
+
+
+/* Password input wrapper */
+
+.pf-v5-c-input-group:has(#password)
+.pf-v5-c-form-control {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none;
+    background: transparent !important;
+}
+
+
+/* Password input */
+
+#password {
+    width: 100%;
+    min-height: 44px;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* Password visibility button */
+
+.pf-v5-c-input-group:has(#password)
+.pf-v5-c-button {
+    width: 44px;
+    min-height: 44px;
+
+    background: transparent !important;
+    color: var(--sb-muted) !important;
+
+    border: none !important;
+    border-radius: 0 8px 8px 0 !important;
+    box-shadow: none !important;
+}
+
+.pf-v5-c-input-group:has(#password)
+.pf-v5-c-button::after {
+    border: none !important;
+}
+
+
+/* Focus around the entire password field */
+
+.pf-v5-c-input-group:has(#password):focus-within {
+    outline: 2px solid var(--sb-primary);
+    outline-offset: 1px;
+}
+
+.pf-v5-c-input-group:has(#password)
+.pf-v5-c-button:focus-visible {
+    outline: 2px solid var(--sb-primary);
+    outline-offset: -3px;
+}
+
+
+/* Keep invalid password fields visibly marked */
+
+.pf-v5-c-input-group:has(#password[aria-invalid="true"]),
+.pf-v5-c-input-group:has(#password):has(.pf-m-error) {
+    border-color: var(--sb-danger);
+}
+
+/* Single-border focus state */
+
+.pf-v5-c-form-control:focus,
+.pf-v5-c-form-control:focus-within,
+.pf-v5-c-input-group:has(#password):focus-within {
+    border: 1px solid var(--sb-primary) !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Remove nested input focus effects */
+
+.pf-v5-c-form-control input:focus,
+.pf-v5-c-form-control input:focus-visible,
+#password:focus,
+#username:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* Prevent a second border inside the password group */
+
+.pf-v5-c-input-group:has(#password)
+.pf-v5-c-form-control:focus-within {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}

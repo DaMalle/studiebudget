@@ -1,0 +1,17 @@
+<aside class="sidebar">
+  <div>
+    <a class="brand" href="/dashboard">Studiebudget</a>
+    <nav class="nav" aria-label="Main navigation">
+      {% for key, label, href in navigation %}
+      <a class="nav-link" href="{{ href }}"{% if feature == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="sidebar-account">
+    <p hx-disable>{{ user.name or user.username or "Account" }}</p>
+    <form method="post" action="/logout" hx-boost="false">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button type="submit" class="btn">Log out</button>
+    </form>
+  </div>
+</aside>

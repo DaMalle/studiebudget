@@ -1,0 +1,7 @@
+<div class="finance-workspace">
+  <div class="finance-primary">
+    <div hx-get="/budget/banking" hx-trigger="load" hx-swap="outerHTML" class="bank-toolbar muted" role="status">Loading bank status…</div>
+    {% include 'budget/content.html' %}
+  </div>
+  {% include 'budget/assistant.html' %}
+</div>

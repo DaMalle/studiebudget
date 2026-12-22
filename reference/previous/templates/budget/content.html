@@ -1,0 +1,11 @@
+<section id="budget-content" class="budget-page" hx-get="/budget?month={{ month }}" hx-trigger="bankingSynced from:body" hx-swap="outerHTML">
+  <form class="month-toolbar" method="get" action="/budget" hx-get="/budget" hx-target="#budget-content" hx-swap="outerHTML">
+    <label for="budget-month">Month</label>
+    <input id="budget-month" type="month" name="month" value="{{ month }}" required>
+    <button class="btn btn-sm">View</button>
+  </form>
+  {% include 'budget/summary.html' %}
+  {% include 'budget/pace.html' %}
+  {% include 'budget/categories.html' %}
+  {% include 'budget/transactions.html' %}
+</section>

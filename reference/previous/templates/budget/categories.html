@@ -1,0 +1,22 @@
+<section class="table-wrap budget-categories" aria-label="Budget categories">
+  <div class="compact-panel-heading"><h2>Budget categories</h2><span class="muted small">DKK</span></div>
+  <table class="data-table compact budget-table">
+    <thead><tr><th>Category</th><th class="numeric">Budget</th><th class="numeric">Actual</th><th class="numeric">Remaining</th></tr></thead>
+    {% for kind,label in [(0,'Income'),(1,'Fixed costs'),(2,'Variable costs')] %}
+      {% set group=rows|selectattr('kind','equalto',kind)|list %}
+      <tbody>
+        <tr class="category-group"><th scope="rowgroup">{{ label }}</th><td class="numeric">{{ group|sum(attribute='budget')|money }}</td><td class="numeric">{{ group|sum(attribute='actual')|money }}</td><td class="numeric">{{ (group|sum(attribute='budget')-group|sum(attribute='actual'))|money }}</td></tr>
+        {% for r in group %}
+        {% set remaining=r.budget-r.actual %}
+        <tr><td class="category-name">{{ r.name }}</td>
+          <td><form class="row budget-edit" method="post" action="/budget" hx-post="/budget" hx-target="#budget-content" hx-swap="outerHTML">
+            <input type="hidden" name="category" value="{{ r.id }}"><input type="hidden" name="month" value="{{ month }}">
+            <input name="amount" inputmode="decimal" aria-label="Budget for {{ r.name }}" value="{{ r.budget|money }}" required><button class="btn btn-sm">Save</button>
+          </form></td>
+          <td class="numeric">{{ r.actual|money }}</td><td class="numeric {{ 'negative' if remaining<0 and kind!=0 else '' }}">{{ remaining|money }}</td>
+        </tr>
+        {% else %}<tr><td colspan="4" class="muted">No categories.</td></tr>{% endfor %}
+      </tbody>
+    {% endfor %}
+  </table>
+</section>

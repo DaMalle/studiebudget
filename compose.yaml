@@ -16,6 +16,7 @@ services:
     build: ./app
     restart: unless-stopped
     environment:
+      APP_ENV: ${APP_ENV:-production}
       BASE_URL: ${BASE_URL}
       SESSION_SECRET: ${SESSION_SECRET}
       KEYCLOAK_REALM: ${KEYCLOAK_REALM}

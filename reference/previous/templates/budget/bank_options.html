@@ -1,0 +1,1 @@
+<option value="">{{ 'Select bank' if banks else 'No banks available; check credentials' }}</option>{% for bank in banks|sort(attribute='name') %}<option value="{{ bank.name }}">{{ bank.name }}</option>{% endfor %}

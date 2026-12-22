@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stack">
+  <form class="month-toolbar" action="/budget" method="get"
+        hx-get="/budget/summary" hx-target="#budget-summary"
+        hx-swap="outerHTML" hx-indicator="#budget-loading"
+        hx-disabled-elt="find button">
+    <label for="budget-month">Month</label>
+    <input id="budget-month" type="month" name="month" value="{{ month }}" required>
+    <button class="btn" type="submit">View</button>
+    <span id="budget-loading" class="htmx-indicator muted" role="status">Loading…</span>
+  </form>
+  {% include "budget/summary.html" %}
+  <section class="card empty-state">
+    <h2>No transactions yet</h2>
+    <p>Categories and bank integration will be enabled once storage is implemented.</p>
+  </section>
+</div>
+{% endblock %}

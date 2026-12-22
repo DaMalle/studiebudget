@@ -1,0 +1,28 @@
+<section id="banking-panel" class="bank-toolbar">
+  {% set ns=namespace(total=0,complete=true) %}
+  {% for a in accounts %}
+    {% set available=a.balances|selectattr('balance_type','equalto','ITAV')|list %}
+    {% if a.expired or available|length != 1 or available[0].currency != 'DKK' %}{% set ns.complete=false %}
+    {% else %}{% set ns.total=ns.total+available[0].amount_minor %}{% endif %}
+  {% endfor %}
+  <div class="bank-status">
+    {% if accounts and ns.complete %}<span class="muted">Available balance</span> <strong class="amount">{{ ns.total|money }} kr.</strong>
+    {% elif accounts %}<span class="muted">{{ accounts|length }} connected · balance incomplete</span>{% else %}<span class="muted">No connected accounts</span>{% endif %}
+    {% if message %}<span role="status" class="small">{{ message }}</span>{% endif %}
+  </div>
+  <div class="row">
+    {% if accounts %}<button class="btn btn-sm" hx-post="/budget/banking/sync" hx-target="#banking-panel" hx-swap="outerHTML" hx-disabled-elt="this">Sync all</button>{% endif %}
+    <button class="btn btn-sm" popovertarget="bank-settings">Bank settings</button>
+  </div>
+  <div id="bank-settings" popover class="bank-settings card">
+    <div class="section-header"><h2>Bank settings</h2><button class="btn btn-sm" popovertarget="bank-settings" popovertargetaction="hide">Close</button></div>
+    <div class="account-list">
+      {% for a in accounts %}<article class="settings-account"><div><h3>{{ a.name }}</h3><p class="muted small">{{ a.bank_name }} · {{ a.last_synced_at or 'Never synced' }}</p>
+      {% if a.expired %}<p class="negative">Consent expired. Reconnect bank.</p>{% endif %}
+      {% for balance in a.balances %}<p class="small">{{ {'CLBD':'Booked balance','ITAV':'Available balance'}.get(balance.balance_type,balance.balance_type) }}: <strong class="amount">{{ balance.amount_minor|money }} {{ balance.currency }}</strong></p>{% endfor %}</div>
+      {% if not a.expired %}<form hx-post="/budget/banking/sync" hx-target="#banking-panel" hx-swap="outerHTML"><input type="hidden" name="account_id" value="{{ a.id }}"><button class="btn btn-sm">Sync account</button></form>{% endif %}
+      </article>{% else %}<p class="muted">No connected accounts.</p>{% endfor %}
+    </div>
+    <form class="stack mt-4" method="post" action="/budget/banking/connect" hx-boost="false"><label class="field">Connect bank<select name="bank" required hx-get="/budget/banking/banks" hx-trigger="load" hx-swap="innerHTML"><option value="">Loading banks…</option></select></label><button class="btn btn-primary">Connect bank</button></form>
+  </div>
+</section>

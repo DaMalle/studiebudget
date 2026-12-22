@@ -1,0 +1,11 @@
+<section class="stack" id="budget-summary" aria-live="polite">
+  <p class="muted">Example budget for {{ month }} — not saved financial data.</p>
+  <div class="summary-strip">
+    {% for label, amount in summary.items() %}
+    <article class="summary-metric">
+      <span class="metric-label">{{ label }}</span>
+      <strong class="metric-value">{{ "{:,.0f}".format(amount)|replace(",", ".") }} <small>kr.</small></strong>
+    </article>
+    {% endfor %}
+  </div>
+</section>

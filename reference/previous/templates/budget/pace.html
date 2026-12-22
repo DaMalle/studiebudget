@@ -1,0 +1,24 @@
+{% set variable_rows = rows|selectattr('kind','equalto',2)|list %}
+{% set allocated = variable_rows|sum(attribute='budget') %}
+{% set spent = variable_rows|sum(attribute='actual') %}
+{% set pace = month_pace(month) if month_pace is defined else none %}
+<section class="card pace-card" aria-label="Variable spending pace">
+  <div class="pace-heading">
+    <div><h2>Variable budget</h2><p class="pace-amount"><strong>{{ spent|money }} kr.</strong> <span class="muted">/ {{ allocated|money }} kr.</span></p></div>
+    {% if allocated > 0 %}
+      {% set used = spent / allocated * 100 %}
+      {% set state = 'over' if used > 100 else ('ahead' if pace and pace.current and used > pace.percent else ('on-track' if pace and pace.current else 'neutral')) %}
+      <div class="pace-status"><strong class="pace-percent" data-state="{{ state }}">{{ used|round|int }}%</strong><span class="muted small">{{ {'over':'Over budget','ahead':'Ahead of pace','on-track':'On track','neutral':'Budget used'}[state] }}</span></div>
+    {% endif %}
+  </div>
+  {% if allocated > 0 %}
+    <div class="pace-track" data-state="{{ state }}" {% if pace %}style="--elapsed:{{ pace.percent }}%"{% endif %}>
+      <progress value="{{ [[spent,0]|max,allocated]|min }}" max="{{ allocated }}" aria-label="Variable budget used">{{ used|round|int }}%</progress>
+      {% if pace %}<span class="pace-marker" aria-hidden="true"></span>{% endif %}
+    </div>
+    <div class="pace-foot">
+      <span class="muted">{% if pace %}{{ pace.label }} · {{ pace.percent|round|int }}% elapsed{% else %}Month marker unavailable{% endif %}</span>
+      <strong class="{{ 'negative' if spent > allocated else '' }}">{{ (allocated-spent)|abs|money }} kr. {{ 'over budget' if spent > allocated else 'remaining' }}</strong>
+    </div>
+  {% else %}<p class="muted small">Set a variable budget to compare spending with the month.</p>{% endif %}
+</section>

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card stack">
+  <h2>Welcome, <span hx-disable>{{ user.name or user.username or "there" }}</span></h2>
+  <p class="muted">Choose a workspace to get started.</p>
+  <div class="metrics feature-links">
+    {% for key, label, href in navigation if key != "dashboard" %}
+      <a class="card" href="{{ href }}"><h3>{{ label }}</h3></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

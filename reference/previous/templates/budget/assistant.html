@@ -1,0 +1,21 @@
+<details class="assistant-panel" open>
+  <summary class="assistant-heading"><h2>Assistant</h2><span class="assistant-toggle"></span></summary>
+  <div class="assistant-body">
+    <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite">
+      {% for message in assistant_messages|default([]) %}
+      <article class="message" data-role="{{ 'user' if message.role=='user' else 'assistant' }}"><span class="small muted">{{ 'You' if message.role=='user' else 'Assistant' }}</span><p>{{ message.content }}</p></article>
+      {% else %}
+        <p class="muted">Ask about your spending, budget or transactions for the selected month.</p>
+      {% endfor %}
+    </div>
+    {% if assistant_url is defined and assistant_url %}
+      <form class="assistant-compose" hx-post="{{ assistant_url }}" hx-include="#budget-month" hx-target="#assistant-messages" hx-swap="beforeend scroll:bottom" hx-disabled-elt="find button">
+        <label class="sr-only" for="assistant-question">Ask about your finances</label>
+        <textarea id="assistant-question" name="message" placeholder="Ask about your finances…" rows="3" required></textarea>
+        <div class="row"><span class="htmx-indicator muted small" role="status">Thinking…</span><span class="spacer"></span><button class="btn btn-primary">Send</button></div>
+      </form>
+    {% else %}
+      <div class="assistant-compose"><p class="muted small">Connect your local assistant endpoint to enable chat.</p><textarea aria-label="Assistant message" placeholder="Ask about your finances…" disabled rows="3"></textarea><div class="row"><span class="spacer"></span><button class="btn btn-primary" disabled>Send</button></div></div>
+    {% endif %}
+  </div>
+</details>
